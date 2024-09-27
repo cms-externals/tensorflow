@@ -129,7 +129,6 @@ def _initialize_third_party():
     dlpack()
     eigen3()
     farmhash()
-    flatbuffers()
     fmt()
     gemmlowp()
     hexagon_nn()
@@ -138,7 +137,6 @@ def _initialize_third_party():
     icu()
     implib_so()
     libdrm()
-    jpeg()
     jpegxl()
     kissfft()
     libprotobuf_mutator()
@@ -167,6 +165,7 @@ def _initialize_third_party():
     nvshmem()
     triton()
     xxd()
+    cms()
     # copybara: tsl vendor
 
 # Toolchains & platforms required by Tensorflow to build.
@@ -354,11 +353,6 @@ def _tf_repositories():
 
     tensorflow_gcp_tools()
     googleapis()
-    png()
-    sqlite()
-    gif()
-    six()
-    absl_py()
 
     maybe(
         tf_http_archive,
@@ -420,29 +414,6 @@ def _tf_repositories():
         urls = tf_mirror_urls("https://github.com/gflags/gflags/archive/v2.2.2.tar.gz"),
     )
 
-    tf_http_archive(
-        name = "curl",
-        build_file = "@xla//third_party:curl.BUILD",
-        sha256 = "264537d90e58d2b09dddc50944baf3c38e7089151c8986715e2aaeaaf2b8118f",
-        strip_prefix = "curl-8.11.0",
-        system_build_file = "//third_party/systemlibs:curl.BUILD",
-        urls = tf_mirror_urls("https://curl.se/download/curl-8.11.0.tar.gz"),
-    )
-
-    tf_http_archive(
-        name = "grpc",
-        sha256 = "41b695614b26652ff9e97ce50cfd4a6c7a3d45a9fe598d1454407746499bbf2c",
-        strip_prefix = "grpc-1.81.0",
-        system_build_file = "//third_party/systemlibs:grpc.BUILD",
-        patch_file = [
-            "@xla//third_party/grpc:grpc.patch",
-        ],
-        repo_mapping = {
-            "@com_github_grpc_grpc": "@grpc",
-        },
-        urls = tf_mirror_urls("https://github.com/grpc/grpc/archive/refs/tags/v1.81.0.tar.gz"),
-    )
-
     linenoise()
 
     # Load the raw llvm-project.  llvm does not have build rules set up by default,
@@ -468,15 +439,6 @@ def _tf_repositories():
     )
 
     # Note: if you update this, you have to update libpng too. See cl/437813808
-    tf_http_archive(
-        name = "zlib",
-        build_file = "@xla//third_party:zlib.BUILD",
-        sha256 = "9a93b2b7dfdac77ceba5a558a580e74667dd6fede4585b91eefb60f03b72df23",
-        strip_prefix = "zlib-1.3.1",
-        system_build_file = "//third_party/systemlibs:zlib.BUILD",
-        urls = tf_mirror_urls("https://zlib.net/fossils/zlib-1.3.1.tar.gz"),
-    )
-
     fft2d()
 
     tf_http_archive(
@@ -494,7 +456,6 @@ def _tf_repositories():
     java_repositories()
 
     pprof()
-    cython()
     arm_neon_2_x86_sse()
     tflite_mobilenet()
     tflite_ovic_testdata()
@@ -545,15 +506,6 @@ def _tf_repositories():
 
     xctestrunner()
     nlohmann_json()
-    tf_http_archive(
-        name = "pybind11",
-        urls = tf_mirror_urls("https://github.com/pybind/pybind11/archive/v2.13.6.tar.gz"),
-        sha256 = "e08cb87f4773da97fa7b5f035de8763abc656d87d5773e62f6da0587d1f0ec20",
-        strip_prefix = "pybind11-2.13.6",
-        build_file = "@xla//third_party:pybind11.BUILD",
-        system_build_file = "//third_party/systemlibs:pybind11.BUILD",
-    )
-
     tf_http_archive(
         name = "pybind11_protobuf",
         urls = tf_mirror_urls("https://github.com/pybind/pybind11_protobuf/archive/f02a2b7653bc50eb5119d125842a3870db95d251.zip"),

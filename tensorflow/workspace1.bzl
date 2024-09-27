@@ -50,7 +50,6 @@ def workspace(with_rules_cc = True):
 
     android_configure(name = "local_config_android")
 
-    grpc_deps()
     benchmark_deps()
 
 # Alias so it can be loaded without assigning to a different symbol to prevent

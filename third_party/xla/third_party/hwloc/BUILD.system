@@ -9,6 +9,7 @@ filegroup(
 
 cc_library(
     name = "hwloc",
-    linkopts = ["-lhwloc"],
+    linkopts = ["-Lexternal/hwloc/lib", "-lhwloc"],
+    includes = ["include"],
     visibility = ["//visibility:public"],
 )
