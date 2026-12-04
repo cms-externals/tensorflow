@@ -17,6 +17,7 @@ package(default_visibility = ["//visibility:public"])
 
 cc_library(
     name = "pybind11",
+    includes = ["lib/python3.14/site-packages/pybind11/include"],
     deps = [
         "@xla//third_party/python_runtime:headers",
     ],
@@ -27,4 +28,9 @@ config_setting(
     name = "msvc_compiler",
     flag_values = {"@bazel_tools//tools/cpp:compiler": "msvc-cl"},
     visibility = ["//visibility:public"],
+)
+
+config_setting(
+    name = "osx",
+    constraint_values = ["@platforms//os:osx"],
 )

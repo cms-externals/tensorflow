@@ -20,6 +20,7 @@ load("@build_bazel_apple_support//lib:repositories.bzl", "apple_support_dependen
 load("@build_bazel_rules_apple//apple:repositories.bzl", "apple_rules_dependencies")
 load("@build_bazel_rules_swift//swift:repositories.bzl", "swift_rules_dependencies")
 load("@local_config_android//:android.bzl", "android_workspace")
+load("@rules_java//java:rules_java_deps.bzl", java_compatibility_proxy_repo = "compatibility_proxy_repo")
 load("@rules_foreign_cc//foreign_cc:repositories.bzl", "rules_foreign_cc_dependencies")
 load("//third_party:models_repos.bzl", "models_repositories")
 load("//third_party:repo.bzl", "tf_http_archive", "tf_mirror_urls")
@@ -59,6 +60,7 @@ def workspace():
     # at the end of the WORKSPACE file.
     _tf_bind()
 
+    java_compatibility_proxy_repo()
     rules_foreign_cc_dependencies()
     config_googleapis()
 

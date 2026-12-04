@@ -22,6 +22,13 @@ filegroup(
 )
 
 cc_library(
+    name = "gpr",
+    includes = ["include"],
+    linkopts = ["-Lexternal/grpc/lib", "-lgpr"],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
     name = "grpc",
     includes = ["include"],
     linkopts = [

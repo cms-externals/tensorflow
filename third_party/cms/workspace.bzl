@@ -10,7 +10,7 @@ def png():
 def jpeg():
     cms_new_local_repository(
         name = "libjpeg_turbo",
-        build_file = "//third_party/jpeg:BUILD.system",
+        build_file = "//third_party/systemlibs:jpeg.BUILD",
         create_files = ["LICENSE.md"],
     )
 
@@ -63,13 +63,6 @@ def protobuf():
         },
     )
 
-def pcre():
-    cms_new_local_repository(
-        name = "pcre",
-        build_file = "//third_party/systemlibs:pcre.BUILD",
-        create_files = ["LICENCE"],
-    )
-
 def pybind11():
     cms_new_local_repository(
         name = "pybind11",
@@ -80,7 +73,7 @@ def pybind11():
 def flatbuffers():
     cms_new_local_repository(
         name = "flatbuffers",
-        build_file = "//third_party/flatbuffers:BUILD.system",
+        build_file = "//third_party/systemlibs:flatbuffers.BUILD",
         create_files = ["LICENSE"],
         symlinks = {
             "//third_party/flatbuffers:build_defs.bzl": "build_defs.bzl",
@@ -110,28 +103,10 @@ def cython():
         build_file = "//third_party/systemlibs:cython.BUILD",
     )
 
-def functools32():
-    cms_new_local_repository(
-        name = "functools32_archive",
-        build_file = "//third_party/systemlibs:functools32.BUILD",
-    )
-
-def astor():
-    cms_new_local_repository(
-        name = "astor_archive",
-        build_file = "//third_party/systemlibs:astor.BUILD",
-    )
-
 def six_archive():
     cms_new_local_repository(
         name = "six_archive",
         build_file = "//third_party/systemlibs:six.BUILD",
-    )
-
-def termcolor():
-    cms_new_local_repository(
-        name = "termcolor_archive",
-        build_file = "//third_party/systemlibs:termcolor.BUILD",
     )
 
 def typing_extensions():
@@ -158,22 +133,10 @@ def absl_py():
         },
     )
 
-def pasta():
-    cms_new_local_repository(
-        name = "pasta",
-        build_file = "//third_party/pasta:BUILD.system",
-    )
-
 def wrapt():
     cms_new_local_repository(
         name = "wrapt",
         build_file = "//third_party/systemlibs:wrapt.BUILD",
-    )
-
-def gast():
-    cms_new_local_repository(
-        name = "gast_archive",
-        build_file = "//third_party/systemlibs:gast.BUILD",
     )
 
 def backports_weakref():
@@ -181,12 +144,6 @@ def backports_weakref():
         name = "org_python_pypi_backports_weakref",
         build_file = "//third_party/systemlibs:backports_weakref.BUILD",
         create_files = ["LICENSE"],
-    )
-
-def opt_einsum():
-    cms_new_local_repository(
-        name = "opt_einsum_archive",
-        build_file = "//third_party/systemlibs:opt_einsum.BUILD",
     )
 
 
@@ -203,6 +160,5 @@ def repos():
     cython()
     flatbuffers()
     sqlite()
-    pasta()
     absl_py()
     six_archive()

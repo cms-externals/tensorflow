@@ -215,13 +215,12 @@ diff --git a/src/google/protobuf/thread_safe_arena.h b/src/google/protobuf/threa
    // can wrap them in static functions.
    static ThreadCache& thread_cache();
 diff --git a/python/google/protobuf/text_format.py b/python/google/protobuf/text_format.py
-index a6d8bcf64..24da4cac5 100644
 --- a/python/google/protobuf/text_format.py
 +++ b/python/google/protobuf/text_format.py
-@@ -478,9 +478,7 @@ class _Printer(object):
+@@ -447,9 +447,7 @@
            entry_submsg = value.GetEntryClass()(key=key, value=value[key])
            self.PrintField(field, entry_submsg)
-       elif field.label == descriptor.FieldDescriptor.LABEL_REPEATED:
+       elif field.is_repeated:
 -        if (self.use_short_repeated_primitives
 -            and field.cpp_type != descriptor.FieldDescriptor.CPPTYPE_MESSAGE
 -            and field.cpp_type != descriptor.FieldDescriptor.CPPTYPE_STRING):
@@ -230,25 +229,21 @@ index a6d8bcf64..24da4cac5 100644
          else:
            for element in value:
 diff --git a/editions/defaults.bzl b/editions/defaults.bzl
-index 7d83865..a439e75 100644
 --- a/editions/defaults.bzl
 +++ b/editions/defaults.bzl
-@@ -35,6 +35,9 @@ def _compile_edition_defaults_impl(ctx):
+@@ -35,6 +35,7 @@
          executable = ctx.executable.protoc or ctx.executable._protoc_minimal,
          arguments = [args],
          progress_message = "Generating edition defaults",
-+        # CMS: inherit the shell env (LD_LIBRARY_PATH forwarded via --action_env) so the
-+        # bazel-built protoc_minimal finds the CMS gcc13 libstdc++ at run time.
 +        use_default_shell_env = True,
      )
  
  compile_edition_defaults = rule(
-@@ -76,6 +79,8 @@ def _embed_edition_defaults_impl(ctx):
+@@ -76,6 +77,7 @@
          arguments = [args],
          outputs = [ctx.outputs.output],
          inputs = [ctx.file.defaults, ctx.file.template],
-+        # CMS: same as above -- the escape tool needs the CMS gcc13 libstdc++ at run time.
 +        use_default_shell_env = True,
      )
  
- embed_edition_defaults = rule(
+     return DefaultInfo(files = depset([ctx.outputs.output]))
