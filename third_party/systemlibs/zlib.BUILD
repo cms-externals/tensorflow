@@ -15,6 +15,12 @@
 
 licenses(["notice"])  # BSD/MIT-like license (for zlib)
 
+alias(
+    name = "zlib-ng",
+    actual = ":zlib",
+    visibility = ["//visibility:public"],
+)
+
 filegroup(
     name = "zlib.h",
     visibility = ["//visibility:public"],

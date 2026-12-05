@@ -104,6 +104,7 @@ def _cc_skylark_embed_data_impl(ctx):
         outputs = [h_file_artifact],
         arguments = [header_command_line],
         env = header_env,
+        use_default_shell_env = True,
         mnemonic = "CcEmbedDataHeader",
         progress_message = (
             "Creating cc_embed_data header for {}".format(ctx.label)
@@ -123,6 +124,7 @@ def _cc_skylark_embed_data_impl(ctx):
         outputs = cc_o_outputs,
         arguments = [cc_o_command_line],
         env = cc_o_env,
+        use_default_shell_env = True,
         mnemonic = "CcEmbedData",
         progress_message = (
             "Embedding data {}".format(ctx.label)

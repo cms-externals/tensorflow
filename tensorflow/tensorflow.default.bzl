@@ -134,20 +134,20 @@ def tf_system_libs_linkopts():
     return (
         if_system_lib("boringssl", ["-lssl", "-lcrypto"]) +
         if_system_lib("com_github_googlecloudplatform_google_cloud_cpp", ["-lgoogle_cloud_cpp_common", "-lgoogle_cloud_cpp_bigtable", "-lgoogle_cloud_cpp_storage"]) +
-        if_system_lib("com_github_grpc_grpc", ["-lgrpc++", "-lgrpc", "-lgpr"]) +
+        if_system_lib("com_github_grpc_grpc", ["-Lexternal/grpc/lib", "-lgrpc++", "-lgrpc", "-lgpr"]) +
         if_system_lib("com_google_protobuf", ["-lprotobuf"]) +
         if_system_lib("com_googlesource_code_re2", ["-lre2"]) +
-        if_system_lib("curl", ["-lcurl"]) +
-        if_system_lib("flatbuffers", ["-lflatbuffers"]) +
-        if_system_lib("gif", ["-lgif"]) +
-        if_system_lib("hwloc", ["-lhwloc"]) +
+        if_system_lib("curl", ["-Lexternal/curl/lib", "-lcurl"]) +
+        if_system_lib("flatbuffers", ["-Lexternal/flatbuffers/lib64", "-lflatbuffers"]) +
+        if_system_lib("gif", ["-Lexternal/gif/lib", "-lgif"]) +
+        if_system_lib("hwloc", ["-Lexternal/hwloc/lib", "-lhwloc"]) +
         if_system_lib("icu", ["-licui18n", "-licuuc", "-licudata"]) +
         if_system_lib("jsoncpp_git", ["-ljsoncpp"]) +
-        if_system_lib("libjpeg_turbo", ["-ljpeg"]) +
-        if_system_lib("org_sqlite", ["-lsqlite3"]) +
-        if_system_lib("png", ["-lpng"]) +
+        if_system_lib("libjpeg_turbo", ["-Lexternal/libjpeg_turbo/lib64", "-ljpeg"]) +
+        if_system_lib("org_sqlite", ["-Lexternal/org_sqlite/lib", "-lsqlite3"]) +
+        if_system_lib("png", ["-Lexternal/png/lib", "-lpng"]) +
         if_system_lib("snappy", ["-lsnappy"]) +
-        if_system_lib("zlib", ["-lz"])
+        if_system_lib("zlib", ["-Lexternal/zlib/lib", "-lz"])
     )
 
 def tf_cc_shared_library(name, linkopts = [], **kwargs):
