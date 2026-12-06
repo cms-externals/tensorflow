@@ -40,4 +40,7 @@ def llvm_setup(name):
             "@llvm_zstd": "@net_zstd",
         },
         targets = _LLVM_TARGETS,
+        prebuilt_configure = "@org_tensorflow//third_party/cms:llvm_prebuilt.py",
+        prebuilt_workspace = Label("//third_party/llvm:workspace.bzl"),
+        prebuilt_rules = "@org_tensorflow//third_party/cms:llvm_prebuilt.bzl",
     )

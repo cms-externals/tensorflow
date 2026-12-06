@@ -39,6 +39,7 @@ def repo(name):
             "//third_party/llvm:lit_test.patch",
             "//third_party/llvm:run_lit.patch",
             "//third_party/llvm:gcc15.patch",
+            "//third_party/llvm:cms_prebuilt.patch",
         ],
         link_files = {"//third_party/llvm:run_lit.sh": "mlir/run_lit.sh"},
     )

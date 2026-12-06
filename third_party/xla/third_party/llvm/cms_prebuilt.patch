@@ -1,0 +1,37 @@
+--- a/utils/bazel/configure.bzl
++++ b/utils/bazel/configure.bzl
+@@ -198,12 +198,34 @@
+         executable = False,
+     )
+
++    prebuilt_root = repository_ctx.os.environ.get("LLVM_TF_ROOT", "")
++    if prebuilt_root:
++        python = repository_ctx.which("python3")
++        if not python:
++            fail("LLVM_TF_ROOT requires python3 to configure the prebuilt repository")
++        result = repository_ctx.execute([
++            python,
++            repository_ctx.path(repository_ctx.attr.prebuilt_configure),
++            "configure",
++            prebuilt_root,
++            repository_ctx.path("."),
++            repository_ctx.path(repository_ctx.attr.prebuilt_rules),
++            "--llvm-workspace",
++            repository_ctx.path(repository_ctx.attr.prebuilt_workspace),
++        ])
++        if result.return_code:
++            fail("Cannot configure llvm-tf: " + result.stderr)
++
+     if hasattr(repository_ctx, "repo_metadata"):
+         return repository_ctx.repo_metadata(reproducible = True)
+
+ llvm_configure = repository_rule(
+     implementation = _llvm_configure_impl,
++    environ = ["LLVM_TF_ROOT"],
+     attrs = {
+         "targets": attr.string_list(default = DEFAULT_TARGETS),
++        "prebuilt_configure": attr.label(allow_single_file = True),
++        "prebuilt_rules": attr.label(allow_single_file = True),
++        "prebuilt_workspace": attr.label(allow_single_file = True),
+     },
+ )
