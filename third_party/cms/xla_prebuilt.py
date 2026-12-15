@@ -52,7 +52,11 @@ def prepare(prefix, expected_commit):
             # cc_import requires an .a extension even for alwayslink .lo files.
             dest = source / 'cms_xla_archives' / relative.with_suffix('.a')
             dest.parent.mkdir(parents=True, exist_ok=True)
-            dest.symlink_to(archive)
+            if dest.is_symlink():
+                if dest.resolve() != archive.resolve():
+                    raise ValueError('Conflicting archive link: ' + str(dest))
+            else:
+                dest.symlink_to(archive)
             archives[key] = dest.relative_to(source).as_posix()
         paths = list(source.rglob('*.bzl')) + list(source.rglob('BUILD')) + list(source.rglob('BUILD.bazel'))
         for path in paths:
@@ -65,8 +69,10 @@ def prepare(prefix, expected_commit):
         build = source / 'BUILD.bazel'
         if not build.exists():
             build = source / 'BUILD'
-        with build.open('a') as stream:
-            stream.write('\nexports_files(glob(["cms_xla_archives/**/*.a"]))\n')
+        declaration = 'exports_files(glob(["cms_xla_archives/**/*.a"]))'
+        if declaration not in build.read_text():
+            with build.open('a') as stream:
+                stream.write('\n' + declaration + '\n')
     if not archives:
         raise ValueError('No PIC XLA archives found in ' + str(prefix))
     (ROOT / 'third_party/cms/xla_manifest.bzl').write_text('ARCHIVES = ' + json.dumps(archives, indent=2, sort_keys=True) + '\n')

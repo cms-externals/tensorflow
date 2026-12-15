@@ -11,5 +11,10 @@ fi
 CONFIGURE_DIR=$(dirname "$0")
 "$PYTHON_BIN_PATH" "${CONFIGURE_DIR}/configure.py" "$@"
 
+if [ -n "${XLA_TF_ROOT:-}" ]; then
+  "$PYTHON_BIN_PATH" "${CONFIGURE_DIR}/third_party/cms/xla_prebuilt.py" \
+    "$XLA_TF_ROOT" --source-commit 98e46b17ea9241eedc5d87204175e5cac956cffc
+fi
+
 echo "Configuration finished"
 
