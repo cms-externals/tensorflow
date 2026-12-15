@@ -21,6 +21,14 @@ def cc_library(name, **kwargs):
         _cc_library(name = name, **kwargs)
         return
     package = native.package_name()
+    # cc_ir_header extracts individual LLVM bitcode objects from CcInfo.
+    # cc_import only exposes archives, so retain these small IR compilation
+    # targets for the header/object generator in the consumer build.
+    if package == "xla/codegen/intrinsic/cpp" and name in [
+        "tanh_ll_lib", "eigen_unary_32_ll_lib", "eigen_unary_64_ll_lib",
+    ]:
+        _cc_library(name = name, **kwargs)
+        return
     key = repository + "//" + package + ":" + name
     archive = ARCHIVES.get(key)
     deps = kwargs.pop("deps", [])
